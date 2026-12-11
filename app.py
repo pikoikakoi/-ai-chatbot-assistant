@@ -7,12 +7,12 @@ from google.genai import types
 
 
 #load api key
-load_dotenv(
-    dotenv_path=os.path.join(os.path.dirname(__file__), ".env"),
-    override=True
-)
+load_dotenv()
 
-api_key = os.getenv("GEMINI_API_KEY")
+api_key = st.secrets.get(
+    "GEMINI_API_KEY",
+    os.getenv("GEMINI_API_KEY")
+)
 
 
 #configure streamlit page
